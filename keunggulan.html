@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keunggulan - Lestari Organik</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- COPY STYLE DARI FILE SEBELUMNYA (KONSISTENSI) --- */
+        :root {
+            --primary-green: #4CAF50;
+            --dark-green: #2E7D32;
+            --light-bg: #F9FBF9;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --wa-color: #25D366;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            background-color: var(--primary-green);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background-color: var(--dark-green);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-wa-cta {
+            background-color: var(--wa-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-wa-cta:hover {
+            background-color: #1ebc57;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Typography & Layout */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 600;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--dark-green);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-green);
+        }
+
+        /* Page Header */
+        .page-header {
+            background-color: var(--light-bg);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Features / Keunggulan Styles */
+        .feature-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .feature-box:hover {
+            background: var(--light-bg);
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #E8F5E9;
+            border-radius: 30px;
+            margin: 60px 0;
+            padding: 60px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0 20px;
+            background: white;
+        }
+
+        footer .list-unstyled li {
+            margin-bottom: 10px;
+        }
+
+        footer p,
+        footer li,
+        footer a {
+            font-size: 1rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--primary-green);
+            color: white;
+            border-color: var(--primary-green);
+        }
+
+        /* Floating Buttons */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .btn-float {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 24px;
+        }
+
+        .wa-float {
+            background-color: var(--wa-color);
+            color: white;
+        }
+
+        .wa-float:hover {
+            background-color: #1ebc57;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .top-float {
+            background-color: var(--dark-green);
+            color: white;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .top-float.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .top-float:hover {
+            background-color: var(--primary-green);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                padding-top: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 40px 0;
+            }
+
+            .cta-section {
+                padding: 30px;
+            }
+
+            .floating-container {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .btn-float {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-flower1"></i> Lestari Organik
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="keunggulan.html">Keunggulan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1 class="display-5 fw-bold text-success">Keunggulan Kami</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-muted">Beranda</a></li>
+                    <li class="breadcrumb-item active text-success" aria-current="page">Keunggulan</li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section-padding pt-0">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1625246333195-09d9b63bd71a?auto=format&fit=crop&w=800&q=80"
+                        class="img-fluid rounded-4 shadow-lg" alt="Pemandangan Kebun Organik">
+                </div>
+
+                <div class="col-lg-7 ps-lg-5">
+                    <div class="mb-5">
+                        <span class="badge border border-success text-success rounded-pill mb-2">Kenapa Kami?</span>
+                        <h2 class="display-6">Mengapa Memilih Kebun Organik Kami?</h2>
+                        <p class="text-muted mt-3">Kami tidak hanya menjual sayuran, kami menawarkan gaya hidup sehat
+                            dengan jaminan kualitas terbaik dari alam.</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="feature-box">
+                                <i class="bi bi-patch-check feature-icon"></i>
+                                <h5>100% Organik</h5>
+                                <p class="text-muted">Tanpa bahan kimia, tanpa kompromi kualitas. Kami menjamin
+                                    kemurnian setiap panen.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="feature-box">
+                                <i class="bi bi-truck feature-icon"></i>
+                                <h5>Farm-to-Table</h5>
+                                <p class="text-muted">Langsung dari ladang ke meja makan Anda, memastikan kesegaran
+                                    maksimal saat tiba.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="feature-box">
+                                <i class="bi bi-tree feature-icon"></i>
+                                <h5>Ramah Lingkungan</h5>
+                                <p class="text-muted">Melindungi alam melalui praktik pertanian ekologis dan
+                                    berkelanjutan.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="feature-box">
+                                <i class="bi bi-people feature-icon"></i>
+                                <h5>Lokal & Terpercaya</h5>
+                                <p class="text-muted">Mendukung kesehatan komunitas dengan kualitas terjamin dan
+                                    pemberdayaan petani lokal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light bg-opacity-25">
+        <div class="container text-center">
+            <h2 class="mb-5">Proses Sederhana Kami</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-3 col-6">
+                    <div class="p-3">
+                        <div class="display-4 text-success mb-3"><i class="bi bi-flower1"></i></div>
+                        <h5>1. Penanaman</h5>
+                        <p class="text-muted small">Bibit unggul ditanam secara alami.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3">
+                        <div class="display-4 text-success mb-3"><i class="bi bi-sun"></i></div>
+                        <h5>2. Perawatan</h5>
+                        <p class="text-muted small">Tanpa pestisida kimia berbahaya.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3">
+                        <div class="display-4 text-success mb-3"><i class="bi bi-basket"></i></div>
+                        <h5>3. Panen</h5>
+                        <p class="text-muted small">Dipetik saat puncak kematangan.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3">
+                        <div class="display-4 text-success mb-3"><i class="bi bi-box-seam"></i></div>
+                        <h5>4. Pengiriman</h5>
+                        <p class="text-muted small">Langsung dikirim ke rumah Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="cta-section">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2>Dapatkan Info Terbaru & Penawaran Spesial</h2>
+                    <p class="text-muted mb-0">Hubungi kami langsung untuk stok harian yang segar.</p>
+                </div>
+                <div class="col-lg-6 text-end">
+                    <a href="https://wa.me/6282257391460?text=Halo%20Lestari%20Organik,%20saya%20ingin%20info%20promo%20dan%20stok%20terbaru"
+                        target="_blank" class="btn btn-custom btn-lg w-100 py-3 btn-wa-cta">
+                        <i class="bi bi-whatsapp me-2 fs-5"></i> Chat WhatsApp Sekarang
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand mb-3" href="index.html">
+                        <i class="bi bi-flower1"></i> Lestari Organik
+                    </a>
+                    <p class="text-muted mb-3">Misi kami adalah mendorong kemajuan dan meningkatkan kehidupan
+                        pelanggan dengan pangan sehat.</p>
+                    <a href="https://wa.me/6282257391460" class="btn btn-custom mt-3 btn-sm">Belanja Sekarang <i
+                            class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Tautan Cepat</h6>
+                    <ul class="list-unstyled text-muted lh-lg">
+                        <li><a href="index.html" class="text-decoration-none text-muted">Beranda</a></li>
+                        <li><a href="tentang.html" class="text-decoration-none text-muted">Tentang Kami</a></li>
+                        <li><a href="keunggulan.html" class="text-decoration-none text-muted">Keunggulan</a></li>
+                        <li><a href="produk.html" class="text-decoration-none text-muted">Produk</a></li>
+                        <li><a href="blog.html" class="text-decoration-none text-muted">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Kontak</h6>
+                    <ul class="list-unstyled text-muted lh-lg">
+                        <li><i class="bi bi-whatsapp me-2"></i> 0822-5739-1460</li>
+                        <li><i class="bi bi-envelope me-2"></i> halo@lestariorganik.com</li>
+                        <li><i class="bi bi-geo-alt me-2"></i> Jl. Raya Kebun No. 88, Bogor</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Sosial Media</h6>
+                    <div class="d-flex mb-3">
+                        <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top mt-5 pt-4 text-center text-muted">
+                <p>&copy; 2024 Lestari Organik. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-container">
+        <a href="#top" class="btn-float top-float" id="backToTop">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+        <a href="https://wa.me/6282257391460?text=Halo%20Admin,%20saya%20butuh%20bantuan" target="_blank"
+            class="btn-float wa-float">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Navbar Shadow on Scroll
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('shadow-sm');
+            } else {
+                document.querySelector('.navbar').classList.remove('shadow-sm');
+            }
+
+            // Back to Top Visibility
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+
+</html>
